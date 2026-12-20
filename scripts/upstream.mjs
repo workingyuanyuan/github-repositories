@@ -47,8 +47,9 @@ function token() {
 }
 
 let auth;
-/** GET a GitHub API path. Returns the parsed body, or null for 404 (and for `missing`). Retries twice. */
-async function api(path, missing = []) {
+/** GET a GitHub API path. Returns the parsed body, or null for 404 (and for `missing`). Retries twice.
+ *  `why`, if given, receives the message GitHub sends with that 404. */
+async function api(path, missing = [], why = undefined) {
 	auth ??= token();
 	for (let attempt = 1; ; attempt++) {
 		let failure;
@@ -57,7 +58,10 @@ async function api(path, missing = []) {
 				headers: { authorization: `Bearer ${auth}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'user-agent': 'docs-site-upstream-check' },
 				signal: AbortSignal.timeout(30_000),
 			});
-			if (response.status === 404 || missing.includes(response.status)) return null;
+			if (response.status === 404 || missing.includes(response.status)) {
+				if (why) why((await response.json().catch(() => ({}))).message ?? '');
+				return null;
+			}
 			if (response.ok) return await response.json();
 			failure = `HTTP ${response.status}`;
 			// 4xx other than a rate limit will not get better on a retry.
@@ -158,10 +162,13 @@ function pins() {
 
 /** Commits and files between the pinned commit and the head of the default branch. */
 async function compare(pin, branch) {
-	const result = await api(`/repos/${pin.repo}/compare/${pin.sha}...${encodeURIComponent(branch)}`);
+	let reason = '';
+	const result = await api(`/repos/${pin.repo}/compare/${pin.sha}...${encodeURIComponent(branch)}`, [], (message) => (reason = message));
 	if (result === null) {
 		// 404 is "pinned commit gone" only when the commit itself is not found (404 or 422).
 		if ((await api(`/repos/${pin.repo}/commits/${pin.sha}`, [422])) === null) return { missing: true };
+		// A commit that the branch shares no history with: the history was rewritten from before it.
+		if (/no common ancestor/i.test(reason)) return { unrelated: true };
 		throw new CheckError(`${pin.repo}: the commit ${short(pin.sha)} exists, but its comparison with ${branch} returns 404`);
 	}
 	const files = result.files ?? [];
@@ -286,6 +293,7 @@ async function main() {
 
 			const diff = await compare(pin, now.defaultBranch);
 			if (diff.missing) return differ('pinned commit gone', where, `${short(pin.sha)} is not in the repository (history rewritten, or the branch ${now.defaultBranch} is gone)`);
+			if (diff.unrelated) return differ('history rewritten', where, `${short(pin.sha)} shares no history with ${now.defaultBranch}: GitHub finds no common ancestor`);
 			if (diff.status === 'identical') return;
 			const span = `${short(pin.sha)}..${short(diff.head)}, ${diff.ahead} commit${diff.ahead === 1 ? '' : 's'}${diff.date ? `, newest ${diff.date}` : ''}`;
 			if (diff.status !== 'ahead') return differ('history rewritten', where, `${short(pin.sha)} is not an ancestor of ${now.defaultBranch} (${diff.status}: ${diff.ahead} ahead, ${diff.behind} behind)`);

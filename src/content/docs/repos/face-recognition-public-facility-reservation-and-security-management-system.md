@@ -2,13 +2,15 @@
 title: Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
 description: Python face recognition access app with a PHP facility reservation website, on one MySQL database.
 repo: workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
-appliesTo: Commit 779bb1e on branch main. Python 3.8 on Windows. The repository has no tagged release.
-caveat: Not safe to deploy as is. Passwords are stored as plain text, SQL is built by string interpolation, and the default database account is root with an empty password. A venv folder is committed in the repository and should be recreated. The repository has no LICENSE file.
-effectiveDate: 2026-06-26
-lastVerified: 2026-11-18
+appliesTo: Commit 262deb4 on branch main. Python 3.8 on Windows. The repository has no tagged release.
+caveat: Not safe to deploy as is. Passwords are stored as plain text, the setup creates a default admin login with the password admin, SQL is built by string interpolation, the default database account is root with an empty password, and the upload page res_upload.php writes uploaded data to disk without checking it. The repository has no LICENSE file.
+effectiveDate: 2026-12-09
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit 779bb1e
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/779bb1e95da42db9ed78f377909c3bf1e14e7693/README.md
+  - title: README.md at commit 262deb4
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/README.md
+  - title: .gitignore at commit 262deb4
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/.gitignore
 ---
 
 ## Facts
@@ -23,9 +25,12 @@ sources:
 | Database | MySQL or MariaDB, database name `face` |
 | Operating system | Windows is recommended, because the desktop app uses the Python `winsound` module |
 | Hardware | A webcam or compatible camera |
+| Trained model and face data | None in the repository. `model/` and `data/` start empty, and training creates `model/model.yml`. `.gitignore` excludes trained models, face images and the `venv` folder |
 | Releases | None |
 
 ## Install
+
+The repository has no `venv` folder. Create one:
 
 ```bash
 python -m venv venv
@@ -126,4 +131,3 @@ http://localhost/reserve/index.php
 
 - Recognition quality depends on the number of samples, lighting, camera angle and how clearly the face is visible.
 - The PHP pages reference remote background images, so they may need network access to load.
-- The committed virtual environment may point to an old local Python path.

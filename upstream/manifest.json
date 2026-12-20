@@ -1,6 +1,6 @@
 {
 	"account": "workingyuanyuan",
-	"read": "2026-11-22",
+	"read": "2026-12-20",
 	"repos": {
 		"workingyuanyuan/agents.md-collections": {
 			"id": 1382852125,
@@ -36,14 +36,6 @@
 		},
 		"workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System": {
 			"id": 1281167185,
-			"defaultBranch": "main",
-			"archived": false,
-			"licence": null,
-			"releases": [],
-			"tags": []
-		},
-		"workingyuanyuan/financial-data-analysis-white-label-saas-platform": {
-			"id": 1281186035,
 			"defaultBranch": "main",
 			"archived": false,
 			"licence": null,
@@ -190,7 +182,8 @@
 	"forks": [
 		"Shinsekai",
 		"cleanyourtv",
-		"folia-major"
+		"folia-major",
+		"gemini-hands"
 	],
 	"external": {
 		"https://github.com/obsidianmd/obsidian-releases/blob/master/community-css-themes.json": {

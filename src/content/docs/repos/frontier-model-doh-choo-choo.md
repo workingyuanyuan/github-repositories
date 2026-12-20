@@ -2,13 +2,15 @@
 title: Frontier-Model-Doh-Choo-choo
 description: Dashboard that compares frontier language models on capability and cost, from public benchmark snapshots.
 repo: workingyuanyuan/Frontier-Model-Doh-Choo-choo
-appliesTo: Commit 64aed53 on branch main. The repository has no tagged release.
+appliesTo: Commit 65df440 on branch main. The repository has no tagged release.
 caveat: The repository has no LICENSE file. Benchmark scores belong to their original publishers. The dashboard shows the data version from build time, not live data.
-effectiveDate: 2026-11-22
-lastVerified: 2026-11-22
+effectiveDate: 2026-12-20
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit 64aed53
-    url: https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/blob/64aed5313118caca35aea01f015b133a4104d061/README.md
+  - title: README.md at commit 65df440
+    url: https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/blob/65df440abfc32ab0567e104f7114bcb2577d2fd3/README.md
+  - title: docs/BENCHMARK_DIMENSION_MAPPING.md at commit 65df440
+    url: https://github.com/workingyuanyuan/Frontier-Model-Doh-Choo-choo/blob/65df440abfc32ab0567e104f7114bcb2577d2fd3/docs/BENCHMARK_DIMENSION_MAPPING.md
 ---
 
 ## Facts
@@ -19,7 +21,7 @@ sources:
 | Live dashboard | <https://yuanaruru.com/Frontier-Model-Doh-Choo-choo/> |
 | License | No LICENSE file. GitHub detects no license |
 | Requires | Node.js 24.0.0 or newer, pnpm 11.0.0 or newer |
-| Dimensions scored | Five: reasoning, knowledge, code, agents, language. Models are compared separately per reasoning effort |
+| Dimensions scored | Six: agentic, coding, reasoning, knowledge, comprehension, language. The dashboard shows only the dimensions that have scores in the current comparison, and the reasoning effort can be switched |
 | Published data file | `data/product/current.json` |
 | Releases | None |
 
@@ -27,10 +29,10 @@ sources:
 
 | View | What it shows |
 | --- | --- |
-| Leaderboard | Overall score, five dimension scores, reasoning effort and release date per model, with sorting and a detail drawer |
+| Leaderboard | Each model's overall score next to its capability scores and cost. A switch picks the Frontier, Coverage or Decision set; models can be selected and sorted, and each row opens to its evidence |
 | Quality vs. Cost | Score against a normalised task cost. Source cost in US dollars is in the detail view |
-| Five Dimensions | Radar chart that overlays several selected models |
-| Developer Mode | Models left off the main board because benchmark items are missing, and which items they lack |
+| Capability Profile | Radar chart of the capability scores of several models at once. Where cost data exists, an extra Economy (ECO) axis appears: the cheaper the model, the higher its ECO score. The overall score leaves ECO out |
+| Developer Mode | Models left off the main board because benchmark items are missing, the items each one lacks, and a list of profiles short of only one dimension |
 
 ## Run locally
 
@@ -44,7 +46,16 @@ pnpm dev
 
 Then open `http://localhost:3000`.
 
-A review script does the same steps and serves on port 4000. On Linux or WSL:
+To preview the static build, stop the dev server with `Ctrl+C` to free port 3000, then run from the project root:
+
+```bash
+pnpm --filter @llm-bench/bench build
+pnpm --filter @llm-bench/bench start
+```
+
+That server, at `http://127.0.0.1:3000`, serves the built files in `apps/bench/out`, so it shows code or data changes only after another build.
+
+The review script runs the frozen-lockfile install and the shared-package build itself, then serves the dev server on port 4000. No dev server of the same checkout may be running when it starts. On Linux or WSL:
 
 ```bash
 ./start-bench-review.sh
@@ -75,7 +86,7 @@ pnpm data:release
 
 The command checks sources and evidence, regenerates the frontier sets, rebuilds the product, checks reproducibility, builds the static site and runs the end-to-end tests. It writes `receipt.json` and `report.md` under `artifacts/releases/<run-id>/`.
 
-After the mechanical checks pass, a refresh review report must still be written and reviewed by the user. `data/product/current.json` is committed and deployed only after the user's explicit instruction. The full procedure is in `docs/OPERATIONS.md` in the repository.
+`complete` covers only the mechanical checks. A refresh review report follows, and a second agent spot-checks it. If every checked value agrees and nothing significant changed, the data goes into a commit and a pull request without waiting for the user; a significant change waits for the user's approval.
 
 ## Limits
 

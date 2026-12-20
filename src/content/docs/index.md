@@ -2,7 +2,7 @@
 title: Public repositories of yuanaruru
 description: The 21 public repositories of the GitHub account workingyuanyuan.
 appliesTo: Public, non-fork repositories of the GitHub account workingyuanyuan
-caveat: The account also has 3 public forks.
+caveat: The account also has 4 public forks.
 lastVerified: 2026-11-22
 sources:
   - title: Repository list of workingyuanyuan on GitHub
@@ -23,8 +23,8 @@ sources:
 
 | Repository | What it is |
 | --- | --- |
-| [lite-claude-subagent-delegation](/repos/lite-claude-subagent-delegation/) | Claude Code skill that delegates to Codex CLI, Antigravity CLI and Claude subagents |
-| [lite-codex-subagent-delegation](/repos/lite-codex-subagent-delegation/) | Codex skill that delegates subtasks to subagents, in two versions by main agent |
+| [lite-claude-subagent-delegation](/repos/lite-claude-subagent-delegation/) | Claude Code skill that delegates to Claude subagents, with add-on skills for Codex CLI and Antigravity CLI |
+| [lite-codex-subagent-delegation](/repos/lite-codex-subagent-delegation/) | Codex skill that delegates subtasks to native subagents, in three versions by main agent |
 | [lite-agy-subagent-delegation](/repos/lite-agy-subagent-delegation/) | Antigravity skill with Gemini 4 Neon workers and two advisor models |
 | [antigravity-subagent-delegation](/repos/antigravity-subagent-delegation/) | Antigravity skill that delegates to native subagents, Gemini Flash by default |
 | [codex-gemini-orchestrator](/repos/codex-gemini-orchestrator/) | Codex skill for Windows 11 that delegates to Gemini through the Antigravity CLI |
@@ -44,7 +44,7 @@ sources:
 | --- | --- |
 | [Frontier-Model-Doh-Choo-choo](/repos/frontier-model-doh-choo-choo/) | Dashboard comparing frontier language models on capability and cost |
 | [iphone-18-pro-teardown](/repos/iphone-18-pro-teardown/) | Interactive 3D teardown of the iPhone 18 Pro, for education |
-| [Pixel-Kitten-Town-Class](/repos/pixel-kitten-town-class/) | Offline classroom reward page where each student is a cat that levels up |
+| [Pixel-Kitten-Town-Class](/repos/pixel-kitten-town-class/) | Offline classroom reward page where each student is an animal that levels up |
 | [BiliGemi-public](/repos/biligemi-public/) | Landing page and privacy policy of a Bilibili summary extension, no source code |
 | [simple-gemini-public](/repos/simple-gemini-public/) | Landing page, privacy policy and packages of a text summary Chrome extension |
 

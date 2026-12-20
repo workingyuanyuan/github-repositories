@@ -5,7 +5,7 @@
     {
       "id": "q01",
       "question": "I want to install the delegate skill from workingyuanyuan's lite-codex-subagent-delegation on Linux. Which directory does the skill folder go in, and under what license may I reuse it?",
-      "answer": "Copy gpt-6-astra/skills/delegate to ~/.agents/skills (result: ~/.agents/skills/delegate/SKILL.md); the Codex home skills directory is an alternative if the client loads from there.",
+      "answer": "Copy gpt-6.3-astra/skills/delegate to ~/.agents/skills (result: ~/.agents/skills/delegate/SKILL.md); the Codex home skills directory is an alternative if the client loads from there.",
       "qualifier": "The repository has no LICENSE file, so no license is granted or detected.",
       "page": "repos/lite-codex-subagent-delegation"
     },
@@ -19,7 +19,7 @@
     {
       "id": "q03",
       "question": "The README of workingyuanyuan's local TTS service says to clone workingyuanyuan/local-tts.git. Is that the right repository, how much disk space do the speech weights need, and on which hardware has it been fully tested?",
-      "answer": "Yes: the name resolves to the repository local-tts-sfx. The speech weights need about 16.5 GiB (plus about 7.3 GiB for .venv).",
+      "answer": "Yes: the name resolves to the repository local-tts-sfx. The default speech model, Fish Audio Drama 3, needs about 22.9 GiB of weights; the MOSS-TTS weights need about 16.5 GiB (plus about 7.3 GiB for .venv).",
       "qualifier": "Fully tested only on an RTX 5090 Laptop with 24 GB under WSL2; a 16 GB card was not tested.",
       "page": "repos/local-tts-sfx"
     },

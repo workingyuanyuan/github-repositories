@@ -2,7 +2,7 @@
 title: yuanaruru 的公開專案
 description: GitHub 帳號 workingyuanyuan 的 21 個公開專案。
 appliesTo: GitHub 帳號 workingyuanyuan 的公開、非 fork 專案
-caveat: 帳號另有 3 個公開 fork。
+caveat: 帳號另有 4 個公開 fork。
 lastVerified: 2026-11-22
 sources:
   - title: Repository list of workingyuanyuan on GitHub
@@ -23,8 +23,8 @@ sources:
 
 | 專案 | 用途 |
 | --- | --- |
-| [lite-claude-subagent-delegation](/zh-tw/repos/lite-claude-subagent-delegation/) | 讓 Claude Code 把工作委派給 Codex CLI、Antigravity CLI 與 Claude 子代理的 skill |
-| [lite-codex-subagent-delegation](/zh-tw/repos/lite-codex-subagent-delegation/) | 把子任務委派給子代理的 Codex skill，依主代理分成兩個版本 |
+| [lite-claude-subagent-delegation](/zh-tw/repos/lite-claude-subagent-delegation/) | 讓 Claude Code 把工作委派給 Claude 子代理的 skill，另有 Codex CLI 與 Antigravity CLI 的附加 skill |
+| [lite-codex-subagent-delegation](/zh-tw/repos/lite-codex-subagent-delegation/) | 把子任務委派給原生子代理的 Codex skill，依主代理分成三個版本 |
 | [lite-agy-subagent-delegation](/zh-tw/repos/lite-agy-subagent-delegation/) | 搭配 Gemini 4 Neon worker 與兩個顧問模型的 Antigravity skill |
 | [antigravity-subagent-delegation](/zh-tw/repos/antigravity-subagent-delegation/) | 預設透過 Gemini Flash 委派給原生子代理的 Antigravity skill |
 | [codex-gemini-orchestrator](/zh-tw/repos/codex-gemini-orchestrator/) | 適用於 Windows 11、透過 Antigravity CLI 委派給 Gemini 的 Codex skill |
@@ -44,7 +44,7 @@ sources:
 | --- | --- |
 | [Frontier-Model-Doh-Choo-choo](/zh-tw/repos/frontier-model-doh-choo-choo/) | 比較前沿語言模型能力與成本的儀表板 |
 | [iphone-18-pro-teardown](/zh-tw/repos/iphone-18-pro-teardown/) | 教育用途的 iPhone 18 Pro 互動式 3D 拆解網頁 |
-| [Pixel-Kitten-Town-Class](/zh-tw/repos/pixel-kitten-town-class/) | 每位學生化身為升級貓咪的離線課堂獎勵網頁 |
+| [Pixel-Kitten-Town-Class](/zh-tw/repos/pixel-kitten-town-class/) | 每位學生化身為會升級的動物的離線課堂獎勵網頁 |
 | [BiliGemi-public](/zh-tw/repos/biligemi-public/) | Bilibili 摘要擴充功能的落地頁與隱私權政策，不含原始碼 |
 | [simple-gemini-public](/zh-tw/repos/simple-gemini-public/) | 文字摘要 Chrome 擴充功能的落地頁、隱私權政策與套件 |
 

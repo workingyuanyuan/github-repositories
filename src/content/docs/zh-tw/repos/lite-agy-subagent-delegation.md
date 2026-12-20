@@ -2,15 +2,15 @@
 title: lite-agy-subagent-delegation
 description: 讓 Antigravity 委派給 Gemini 4 Neon，並向兩個顧問模型徵詢第二意見的 skill。
 repo: workingyuanyuan/lite-agy-subagent-delegation
-appliesTo: main 分支的 commit c61bfd2，資料夾 gemini-4-neon。環境為 Antigravity 中的主代理 Gemini 4 Neon。
+appliesTo: main 分支的 commit cd4655f，資料夾 gemini-4-neon。環境為 Antigravity 中的主代理 Gemini 4 Neon。
 caveat: 目前的資料夾 gemini-4-neon 是為 Gemini 4 Neon 主代理設計；資料夾 gemini-4-argon 是先前的版本，給 Gemini 4 Argon 主代理使用。必須先安裝並登入 Antigravity CLI agy，而且 Windows 與 WSL 兩個環境要分開各自安裝。README 只有繁體中文版。
-effectiveDate: 2026-11-19
-lastVerified: 2026-11-22
+effectiveDate: 2026-11-23
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit c61bfd2
-    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/c61bfd270bea8751410fa46541f4a97843cc6e26/README.md
-  - title: LICENSE at commit c61bfd2
-    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/c61bfd270bea8751410fa46541f4a97843cc6e26/LICENSE
+  - title: README.md at commit cd4655f
+    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/cd4655f106f62f23e4f1ed3f319e025816c524bf/README.md
+  - title: LICENSE at commit cd4655f
+    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/cd4655f106f62f23e4f1ed3f319e025816c524bf/LICENSE
 ---
 
 ## 事實
@@ -21,7 +21,7 @@ sources:
 | 授權 | MIT |
 | 目前版本資料夾 | `gemini-4-neon` |
 | 先前版本資料夾 | `gemini-4-argon`，保留在專案中：Gemini 4 Argon 主代理、Gemini 4 Hydrogen worker，以及單一顧問 Claude Opus 5.5 |
-| 需求 | Antigravity CLI `agy`，已登入。`gemini-4-neon` 已驗證 1.5.12，`gemini-4-argon` 已驗證 1.5.3 |
+| 需求 | Antigravity CLI `agy`，已登入。`gemini-4-neon` 已驗證 1.5.15，`gemini-4-argon` 已驗證 1.5.3 |
 | 平台 | WSL 或 Linux（bash），以及 Windows（PowerShell 5.1 或 7）。呼叫顧問的 PowerShell 寫法尚未在 Windows 上實測 |
 | 發行版 | 無 |
 
@@ -86,7 +86,7 @@ cp -r gemini-4-neon/skills/delegate ~/.gemini/config/skills/
 | --- | --- | --- |
 | Worker | `gemini-4-neon-medium`，必要時改用 `-high`，透過 Antigravity 內建的 `swarm` 呼叫 | 主代理拆解問題並設計好介面後，平行處理有明確邊界的任務：程式碼探索、葉節點模組遷移、機械性編輯、樣板測試、高頻檢查，以及圖片、PDF、音訊與影片的抽取 |
 | Advisor 1 | `claude-opus-5-5-low`，透過 `agy` CLI 呼叫 | 執行設計、架構變更、要 merge 的程式碼或根因修復的計畫前，徵詢另一個模型家族的第二意見 |
-| Advisor 2 | `gemini-4-argon-medium`，透過 `agy` CLI 呼叫，與 Advisor 1 平行執行 | 讀同一份 brief，由較高階的 Gemini 模型提供第二意見 |
+| Advisor 2 | `gemini-4-carbon-medium`，透過 `agy` CLI 呼叫，與 Advisor 1 平行執行 | 讀同一份 brief，由較高階的 Gemini 模型提供第二意見 |
 
 ## 可預期的行為
 

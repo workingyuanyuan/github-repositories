@@ -2,17 +2,17 @@
 title: skill.md-collections
 description: Collection of the author's agent skills, one folder per skill. It holds two, heii and 3d-textbook-lesson.
 repo: workingyuanyuan/skill.md-collections
-appliesTo: Commit 195e5f3 on branch main. The repository has no tagged release.
+appliesTo: Commit dcdf16f on branch main. The repository has no tagged release.
 caveat: The skills are the folders at the repository root, two so far. The repository has no LICENSE file. The README is in Traditional Chinese only.
-effectiveDate: 2026-11-21
-lastVerified: 2026-11-22
+effectiveDate: 2026-12-20
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit 195e5f3
-    url: https://github.com/workingyuanyuan/skill.md-collections/blob/195e5f343c53657988b8c833ef099b974f9e921d/README.md
-  - title: heii/SKILL.md at commit 195e5f3
-    url: https://github.com/workingyuanyuan/skill.md-collections/blob/195e5f343c53657988b8c833ef099b974f9e921d/heii/SKILL.md
-  - title: 3d-textbook-lesson/SKILL.md at commit 195e5f3
-    url: https://github.com/workingyuanyuan/skill.md-collections/blob/195e5f343c53657988b8c833ef099b974f9e921d/3d-textbook-lesson/SKILL.md
+  - title: README.md at commit dcdf16f
+    url: https://github.com/workingyuanyuan/skill.md-collections/blob/dcdf16fd9ea6d04c048d1aab88eb1460c0a17400/README.md
+  - title: heii/SKILL.md at commit dcdf16f
+    url: https://github.com/workingyuanyuan/skill.md-collections/blob/dcdf16fd9ea6d04c048d1aab88eb1460c0a17400/heii/SKILL.md
+  - title: 3d-textbook-lesson/SKILL.md at commit dcdf16f
+    url: https://github.com/workingyuanyuan/skill.md-collections/blob/dcdf16fd9ea6d04c048d1aab88eb1460c0a17400/3d-textbook-lesson/SKILL.md
 ---
 
 ## Facts
@@ -30,7 +30,7 @@ sources:
 | Skill | Description |
 | --- | --- |
 | `heii` | "Communicate clearly in plain language when explicitly invoked." |
-| `3d-textbook-lesson` | Written in Chinese. It turns one chapter of a textbook PDF into a 3D interactive textbook for a teacher to project in class: a static three.js web page that shows an open book whose figures rise from the page, each with a demonstration that plays by itself after one click. The engine it builds on is in the skill's `engine/` folder |
+| `3d-textbook-lesson` | Written in Chinese. It turns one chapter of a textbook PDF into a 3D interactive textbook for a teacher to project in class: a static three.js web page that shows an open book whose figures rise from the page, each with a demonstration that plays by itself after one click. The engine it builds on is in the skill's `engine/` folder. Its `SKILL.md` sets `disable-model-invocation: true`, which commit dcdf16f added to make the skill manual-only |
 
 ## Folder layout
 

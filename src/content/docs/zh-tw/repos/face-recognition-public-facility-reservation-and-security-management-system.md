@@ -2,13 +2,15 @@
 title: Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
 description: Python 人臉辨識門禁程式，搭配 PHP 公設預約網站，共用一個 MySQL 資料庫。
 repo: workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
-appliesTo: main 分支的 commit 779bb1e。環境為 Windows 上的 Python 3.8。這個專案沒有任何已標記的發行版。
-caveat: 不宜直接上線部署。密碼以明文儲存、SQL 以字串插值組合，預設資料庫帳號為無密碼的 root。專案內已 commit 一份 venv 資料夾，應重新建立。專案沒有 LICENSE 檔案。
-effectiveDate: 2026-06-26
-lastVerified: 2026-11-18
+appliesTo: main 分支的 commit 262deb4。環境為 Windows 上的 Python 3.8。這個專案沒有任何已標記的發行版。
+caveat: 不宜直接上線部署。密碼以明文儲存，安裝時會建立帳號 admin、密碼 admin 的預設登入，SQL 以字串插值組合，預設資料庫帳號為無密碼的 root，上傳頁面 res_upload.php 會把上傳的資料不經檢查直接寫入磁碟。專案沒有 LICENSE 檔案。
+effectiveDate: 2026-12-09
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit 779bb1e
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/779bb1e95da42db9ed78f377909c3bf1e14e7693/README.md
+  - title: README.md at commit 262deb4
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/README.md
+  - title: .gitignore at commit 262deb4
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/.gitignore
 ---
 
 ## 事實
@@ -23,9 +25,12 @@ sources:
 | 資料庫 | MySQL 或 MariaDB，資料庫名稱 `face` |
 | 作業系統 | 建議使用 Windows，因為桌面程式會使用 Python 的 `winsound` 模組 |
 | 硬體 | 網路攝影機或相容的相機 |
+| 已訓練模型與人臉資料 | 專案內沒有。`model/` 與 `data/` 一開始是空的，訓練時才會建立 `model/model.yml`。`.gitignore` 排除了已訓練模型、人臉影像與 `venv` 資料夾 |
 | 發行版 | 無 |
 
 ## 安裝
+
+專案內沒有 `venv` 資料夾，請自行建立：
 
 ```bash
 python -m venv venv
@@ -105,12 +110,12 @@ http://localhost/reserve/index.php
 
 | 桌面端功能 | 用途 |
 | --- | --- |
-| 人臉管理 | 擷取人臉樣本、訓練模型、註冊使用者、刪除人臉資料 |
+| Face management | 擷取人臉樣本、訓練模型、註冊使用者、刪除人臉資料 |
 | Open Webcam1, Open Webcam2 | 為設定的地點啟動攝影機辨識 |
 | Close Webcam | 停止使用攝影機 |
-| 紀錄 | 查詢辨識與門禁紀錄 |
-| 預約 | 查詢或清除預約紀錄 |
-| 使用者清單 | 顯示已註冊使用者與樣本圖片 |
+| Log | 查詢辨識與門禁紀錄 |
+| Reservation | 查詢或清除預約紀錄 |
+| User List | 顯示已註冊使用者與樣本圖片 |
 
 ## 辨識流程
 
@@ -126,4 +131,3 @@ http://localhost/reserve/index.php
 
 - 辨識品質取決於樣本數量、光線、攝影機角度與人臉清晰度。
 - PHP 頁面會參照遠端背景圖片，載入時可能需要網路連線。
-- 專案內已 commit 的虛擬環境可能指向舊的本機 Python 路徑。

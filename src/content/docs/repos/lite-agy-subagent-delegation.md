@@ -2,15 +2,15 @@
 title: lite-agy-subagent-delegation
 description: Antigravity skill that delegates to Gemini 4 Neon workers and asks two advisor models for second opinions.
 repo: workingyuanyuan/lite-agy-subagent-delegation
-appliesTo: Commit c61bfd2 on branch main, folder gemini-4-neon. Main agent Gemini 4 Neon in Antigravity.
+appliesTo: Commit cd4655f on branch main, folder gemini-4-neon. Main agent Gemini 4 Neon in Antigravity.
 caveat: The current folder, gemini-4-neon, is designed for a Gemini 4 Neon main agent. The folder gemini-4-argon is the earlier version, for a Gemini 4 Argon main agent. Antigravity CLI agy must be installed and logged in. Install it once in each environment you use, Windows and WSL separately. The README is in Traditional Chinese only.
-effectiveDate: 2026-11-19
-lastVerified: 2026-11-22
+effectiveDate: 2026-11-23
+lastVerified: 2026-12-20
 sources:
-  - title: README.md at commit c61bfd2
-    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/c61bfd270bea8751410fa46541f4a97843cc6e26/README.md
-  - title: LICENSE at commit c61bfd2
-    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/c61bfd270bea8751410fa46541f4a97843cc6e26/LICENSE
+  - title: README.md at commit cd4655f
+    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/cd4655f106f62f23e4f1ed3f319e025816c524bf/README.md
+  - title: LICENSE at commit cd4655f
+    url: https://github.com/workingyuanyuan/lite-agy-subagent-delegation/blob/cd4655f106f62f23e4f1ed3f319e025816c524bf/LICENSE
 ---
 
 ## Facts
@@ -21,7 +21,7 @@ sources:
 | License | MIT |
 | Current version folder | `gemini-4-neon` |
 | Previous version folder | `gemini-4-argon`, kept in the repository: Gemini 4 Argon main agent, Gemini 4 Hydrogen workers and one advisor, Claude Opus 5.5 |
-| Requires | Antigravity CLI `agy`, logged in. `gemini-4-neon` is verified with 1.5.12, `gemini-4-argon` with 1.5.3 |
+| Requires | Antigravity CLI `agy`, logged in. `gemini-4-neon` is verified with 1.5.15, `gemini-4-argon` with 1.5.3 |
 | Platforms | WSL or Linux with bash, and Windows with PowerShell 5.1 or 7. The PowerShell form of the advisor call is not yet tested on Windows |
 | Releases | None |
 
@@ -86,7 +86,7 @@ Open a new conversation, check that `delegate` appears under Skills & Customizat
 | --- | --- | --- |
 | Worker | `gemini-4-neon-medium`, or `-high` when needed, through Antigravity's built-in `swarm` | Well-scoped tasks in parallel, after the main agent has split the problem and designed the interfaces: code exploration, leaf module migration, mechanical edits, boilerplate tests, frequent checks, and extraction from images, PDFs, audio and video |
 | Advisor 1 | `claude-opus-5-5-low` through the `agy` CLI | A second opinion from another model family before executing a plan for a design, architecture change, merge-bound code or root-cause fix |
-| Advisor 2 | `gemini-4-argon-medium` through the `agy` CLI, in parallel with advisor 1 | A second opinion on the same brief from a higher Gemini model |
+| Advisor 2 | `gemini-4-carbon-medium` through the `agy` CLI, in parallel with advisor 1 | A second opinion on the same brief from a higher Gemini model |
 
 ## Behaviour to expect
 

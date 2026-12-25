@@ -78,7 +78,7 @@ const agentNote = hasFacts
 			{data.sources.map((source) => <li><a href={source.url}>{source.title}</a></li>)}
 		</ul>
 	</dd>
-	<dt>{t.markdown}</dt>
+	<dt>Markdown</dt>
 	<dd><a href={withBase(mdPath(id))}>{mdPath(id)}</a></dd>
 	<dt>{t.allPages}</dt>
 	<dd class="outputs"><a href={withBase(llmsPath(localeOf(id)))}>{llmsPath(localeOf(id))}</a>{zh ? '、' : ', '}<a href={withBase('/index.json')}>/index.json</a></dd>

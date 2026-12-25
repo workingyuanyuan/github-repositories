@@ -2,15 +2,15 @@
 title: Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
 description: Python 人臉辨識門禁程式，搭配 PHP 公設預約網站，共用一個 MySQL 資料庫。
 repo: workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
-appliesTo: main 分支的 commit 262deb4。環境為 Windows 上的 Python 3.8。這個專案沒有任何已標記的發行版。
-caveat: 不宜直接上線部署。密碼以明文儲存，安裝時會建立帳號 admin、密碼 admin 的預設登入，SQL 以字串插值組合，預設資料庫帳號為無密碼的 root，上傳頁面 res_upload.php 會把上傳的資料不經檢查直接寫入磁碟。專案沒有 LICENSE 檔案。
-effectiveDate: 2026-12-09
-lastVerified: 2026-12-20
+appliesTo: main 分支的 commit d1ee9e3。環境為 Windows 上的 Python 3.8。這個專案沒有任何已標記的發行版。
+caveat: 不宜直接上線部署。密碼以明文儲存，安裝時會建立帳號 admin、密碼 admin 的預設登入，SQL 以字串插值組合，預設資料庫帳號為無密碼的 root。專案沒有 LICENSE 檔案。
+effectiveDate: 2026-12-25
+lastVerified: 2026-12-25
 sources:
-  - title: README.md at commit 262deb4
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/README.md
-  - title: .gitignore at commit 262deb4
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/.gitignore
+  - title: README.md at commit d1ee9e3
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/d1ee9e35196af1ba0773b53a514f6b28a1510c04/README.md
+  - title: .gitignore at commit d1ee9e3
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/d1ee9e35196af1ba0773b53a514f6b28a1510c04/.gitignore
 ---
 
 ## 事實

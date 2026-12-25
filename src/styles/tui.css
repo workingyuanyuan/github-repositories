@@ -55,11 +55,6 @@
 	--sl-color-accent-low: #ecd9bc;
 	--sl-color-accent: #9a5b1e;
 	--sl-color-accent-high: #6b3f10;
-
-	--sl-color-bg-nav: var(--sl-color-black);
-	--sl-color-bg-sidebar: var(--sl-color-black);
-	--sl-color-hairline: var(--sl-color-gray-5);
-	--sl-color-hairline-shade: var(--sl-color-gray-5);
 }
 
 @media (min-width: 50em) {
@@ -411,8 +406,7 @@ h1#_top::before {
 	content: '> ';
 	color: var(--sl-color-accent);
 }
-.sidebar-content .large,
-.sidebar-content summary .large {
+.sidebar-content .large {
 	font-size: var(--sl-text-xs);
 	font-weight: 400;
 	text-transform: uppercase;

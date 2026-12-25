@@ -406,8 +406,7 @@ h1#_top::before {
 	content: '> ';
 	color: var(--sl-color-accent);
 }
-.sidebar-content .large,
-.sidebar-content summary .large {
+.sidebar-content .large {
 	font-size: var(--sl-text-xs);
 	font-weight: 400;
 	text-transform: uppercase;

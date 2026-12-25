@@ -2,15 +2,15 @@
 title: Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
 description: Python face recognition access app with a PHP facility reservation website, on one MySQL database.
 repo: workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System
-appliesTo: Commit 262deb4 on branch main. Python 3.8 on Windows. The repository has no tagged release.
-caveat: Not safe to deploy as is. Passwords are stored as plain text, the setup creates a default admin login with the password admin, SQL is built by string interpolation, the default database account is root with an empty password, and the upload page res_upload.php writes uploaded data to disk without checking it. The repository has no LICENSE file.
-effectiveDate: 2026-12-09
-lastVerified: 2026-12-20
+appliesTo: Commit d1ee9e3 on branch main. Python 3.8 on Windows. The repository has no tagged release.
+caveat: Not safe to deploy as is. Passwords are stored as plain text, the setup creates a default admin login with the password admin, SQL is built by string interpolation, and the default database account is root with an empty password. The repository has no LICENSE file.
+effectiveDate: 2026-12-25
+lastVerified: 2026-12-25
 sources:
-  - title: README.md at commit 262deb4
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/README.md
-  - title: .gitignore at commit 262deb4
-    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/262deb4aa71067c2060e695052cfc5f6db9755c9/.gitignore
+  - title: README.md at commit d1ee9e3
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/d1ee9e35196af1ba0773b53a514f6b28a1510c04/README.md
+  - title: .gitignore at commit d1ee9e3
+    url: https://github.com/workingyuanyuan/Face-Recognition-Public-Facility-Reservation-and-Security-Management-System/blob/d1ee9e35196af1ba0773b53a514f6b28a1510c04/.gitignore
 ---
 
 ## Facts

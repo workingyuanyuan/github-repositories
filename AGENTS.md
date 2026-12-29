@@ -5,6 +5,7 @@ This site documents the public GitHub repositories of `workingyuanyuan`. It is s
 ## Decisions
 
 - 2026-11-22, owner: the site moved from the domain root to `/github-repositories/`, unchanged, and the root became the owner's index of sites (`workingyuanyuan.github.io/`). Pages keep their paths below the site address (`/repos/kage/` is now `/github-repositories/repos/kage/`). The root site keeps a page at each old address that sends the reader on.
+- 2026-12-29, owner: the page of `iphone-18-pro-teardown` became the page of `model-demos`, which holds that project now. `REPLACED` in `src/lib/site.mjs` lists such pages; each old address sends the reader on.
 - Content links are written without the sub-path (`/repos/kage/`). `src/lib/hast-base.mjs` adds it in the HTML and `src/lib/page-md.mjs` writes absolute URLs in the twins.
 - The domain's `robots.txt`, the IndexNow key file and the Search Console tag belong to the root site. This site's `robots.txt` only states the intent.
 

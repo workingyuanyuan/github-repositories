@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 import starlightLinksValidator from 'starlight-links-validator';
 import { sitemapOptions } from './src/lib/sitemap.mjs';
-import { ORIGIN, BASE, GITHUB_USER, DESCRIPTION } from './src/lib/site.mjs';
+import { ORIGIN, BASE, GITHUB_USER, DESCRIPTION, REDIRECTS } from './src/lib/site.mjs';
 import { satteri } from '@astrojs/markdown-satteri';
 import { hastBase, hastFootnotes } from './src/lib/hast-base.mjs';
 import { anchorLabel } from './src/lib/anchor-label.mjs';
@@ -13,6 +13,7 @@ export default defineConfig({
 	site: ORIGIN,
 	base: BASE || undefined,
 	trailingSlash: 'always',
+	redirects: REDIRECTS,
 	markdown: {
 		// Content links are written without the sub-path; this adds it in the HTML.
 		processor: satteri({ hastPlugins: [hastBase, hastFootnotes] }),

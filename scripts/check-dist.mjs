@@ -35,7 +35,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { SITE, LOCALES, LLMS_NOTES, localeOf, idInLocale, htmlPath, mdPath, llmsPath, withBase } from '../src/lib/site.mjs';
+import { SITE, LOCALES, LLMS_NOTES, localeOf, idInLocale, htmlPath, mdPath, llmsPath, withBase, REDIRECTS } from '../src/lib/site.mjs';
 import { bundlePath } from '../src/lib/llms.mjs';
 import { readPages } from '../src/lib/content-index.mjs';
 import { checkFound, headFacts } from './check-found.mjs';
@@ -291,8 +291,15 @@ async function main() {
 		.map((f) => f.replace(/\\/g, '/'))
 		.filter((f) => f.endsWith('.html') && !/(^|\/)(_[^/]*|pagefind)\//.test(f));
 	const expectedHtml = new Set(pages.map((p) => fileOf(p.id)));
+	const redirectHtml = new Set(Object.keys(REDIRECTS).map((path) => `${path.slice(1)}index.html`));
 	for (const file of htmlFiles) {
-		if (file !== '404.html' && !expectedHtml.has(file)) fail(file, 'HTML page without a content entry');
+		if (file !== '404.html' && !expectedHtml.has(file) && !redirectHtml.has(file)) fail(file, 'HTML page without a content entry');
+	}
+	// The address of a replaced page sends the reader to a page that exists.
+	for (const [from, to] of Object.entries(REDIRECTS)) {
+		const file = `${from.slice(1)}index.html`;
+		if (!existsSync(join(DIST, file)) || !read(file).includes(`url=${to}`)) fail(file, `does not send the reader to ${to}`);
+		if (!expectedHtml.has(`${to.slice(SITE.length + 1)}index.html`)) fail(file, `sends the reader to ${to}, which is not a page`);
 	}
 
 	// Per page: the checks against the rest of the site here, every time; the checks that parse

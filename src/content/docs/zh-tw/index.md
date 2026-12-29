@@ -43,7 +43,7 @@ sources:
 | 專案 | 用途 |
 | --- | --- |
 | [Frontier-Model-Doh-Choo-choo](/zh-tw/repos/frontier-model-doh-choo-choo/) | 比較前沿語言模型能力與成本的儀表板 |
-| [iphone-18-pro-teardown](/zh-tw/repos/iphone-18-pro-teardown/) | 教育用途的 iPhone 18 Pro 互動式 3D 拆解網頁 |
+| [model-demos](/zh-tw/repos/model-demos/) | 三件測試 AI 模型能力的 3D 網頁作品：遊戲、iPhone 拆解與陀螺實驗室 |
 | [Pixel-Kitten-Town-Class](/zh-tw/repos/pixel-kitten-town-class/) | 每位學生化身為會升級的動物的離線課堂獎勵網頁 |
 | [BiliGemi-public](/zh-tw/repos/biligemi-public/) | Bilibili 摘要擴充功能的落地頁與隱私權政策，不含原始碼 |
 | [simple-gemini-public](/zh-tw/repos/simple-gemini-public/) | 文字摘要 Chrome 擴充功能的落地頁、隱私權政策與套件 |

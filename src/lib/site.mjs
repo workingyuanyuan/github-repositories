@@ -17,6 +17,12 @@ export function withBase(path) {
 	return BASE + path;
 }
 
+/**
+ * Pages whose repository was merged into another: old entry id without its locale -> the page that
+ * replaced it. The old address keeps a page that sends the reader on (astro.config.mjs).
+ */
+export const REPLACED = { 'repos/iphone-18-pro-teardown': 'repos/model-demos' };
+
 /** Locales: `dir` is the content sub-folder and URL prefix ('' = root). */
 export const LOCALES = [
 	{ dir: '', lang: 'en', label: 'English' },
@@ -143,3 +149,10 @@ export const LABELS = {
 export function isoDate(d) {
 	return new Date(d).toISOString().slice(0, 10);
 }
+
+/** Old site path -> new address, in every language, for the pages in REPLACED. */
+export const REDIRECTS = Object.fromEntries(
+	LOCALES.flatMap((locale) =>
+		Object.entries(REPLACED).map(([from, to]) => [htmlPath(idInLocale(from, locale)), SITE + htmlPath(idInLocale(to, locale))])
+	)
+);

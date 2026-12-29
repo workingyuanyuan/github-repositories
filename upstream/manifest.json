@@ -58,14 +58,6 @@
 			"releases": [],
 			"tags": []
 		},
-		"workingyuanyuan/iphone-18-pro-teardown": {
-			"id": 1461483401,
-			"defaultBranch": "main",
-			"archived": false,
-			"licence": null,
-			"releases": [],
-			"tags": []
-		},
 		"workingyuanyuan/Kage": {
 			"id": 1317249350,
 			"defaultBranch": "main",
@@ -103,6 +95,14 @@
 			"defaultBranch": "main",
 			"archived": false,
 			"licence": "Apache-2.0",
+			"releases": [],
+			"tags": []
+		},
+		"workingyuanyuan/model-demos": {
+			"id": 1516094625,
+			"defaultBranch": "main",
+			"archived": false,
+			"licence": null,
 			"releases": [],
 			"tags": []
 		},

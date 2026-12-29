@@ -43,7 +43,7 @@ sources:
 | Repository | What it is |
 | --- | --- |
 | [Frontier-Model-Doh-Choo-choo](/repos/frontier-model-doh-choo-choo/) | Dashboard comparing frontier language models on capability and cost |
-| [iphone-18-pro-teardown](/repos/iphone-18-pro-teardown/) | Interactive 3D teardown of the iPhone 18 Pro, for education |
+| [model-demos](/repos/model-demos/) | Three 3D web demos that test AI models: a game, an iPhone teardown and a spinning-top lab |
 | [Pixel-Kitten-Town-Class](/repos/pixel-kitten-town-class/) | Offline classroom reward page where each student is an animal that levels up |
 | [BiliGemi-public](/repos/biligemi-public/) | Landing page and privacy policy of a Bilibili summary extension, no source code |
 | [simple-gemini-public](/repos/simple-gemini-public/) | Landing page, privacy policy and packages of a text summary Chrome extension |
